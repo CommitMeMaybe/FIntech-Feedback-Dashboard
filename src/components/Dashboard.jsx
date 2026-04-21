@@ -1,33 +1,22 @@
 import React from "react";
-import Header from "./Header";
-import PostList from "./PostList";
+import StatsSection from "./StatsSection";
+import FeedbackList from "./FeedbackList";
 
-function Dashboard({ posts, users, comments, loading }) {
-  const stats = {
-    posts: posts.length,
-    users: users.length,
-    comments: comments.length,
-  };
-
-  if (loading) {
-    return (
-      <div className="loading-container">
-        <div className="loading-spinner">
-          <div className="spinner"></div>
-          <p>Loading feedback...</p>
-        </div>
-      </div>
-    );
-  }
-
+const Dashboard = ({ posts, users, comments }) => {
   return (
-    <div className="dashboard">
-      <Header stats={stats} />
-      <main className="main-content">
-        <PostList posts={posts} users={users} comments={comments} />
-      </main>
+    <div className="dashboard-container">
+      <div className="tab-container">
+        <button className="tab-item active">All Feedback</button>
+        <button className="tab-item">Analytics</button>
+        <button className="tab-item">Settings</button>
+      </div>
+
+      <div className="dashboard-main">
+        <StatsSection totalCount={posts.length} />
+        <FeedbackList posts={posts} users={users} comments={comments} />
+      </div>
     </div>
   );
-}
+};
 
 export default Dashboard;

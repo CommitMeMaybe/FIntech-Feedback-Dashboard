@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Dashboard from "./components/Dashboard";
+import Layout from "./components/Layout";
 import "./App.css";
 
 function App() {
@@ -23,13 +24,25 @@ function App() {
     });
   }, []);
 
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <div className="loading-spinner">
+          <div className="spinner"></div>
+          <p>Loading Workspace...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <Dashboard
-      posts={posts}
-      users={users}
-      comments={comments}
-      loading={loading}
-    />
+    <Layout users={users} comments={comments}>
+      <Dashboard
+        posts={posts}
+        users={users}
+        comments={comments}
+      />
+    </Layout>
   );
 }
 
